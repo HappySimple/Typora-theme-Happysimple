@@ -309,3 +309,67 @@
     --table-th-font-weight: 400;                  /* 表格标题字粗 */
     --table-td-font-weight: 300;                  /* 表格内容字粗 */
 } 
+
+/* Add Background and Border export support */
+body.typora-export {
+    background: none !important;
+    margin: 0;
+    padding: 30px 0;
+    position: relative;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--body-background-color, #c0e6ff);
+    z-index: -1;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+}
+
+#write {
+    background: var(--write-background, #ffffff) !important;
+    border: var(--write-border, 1px solid rgba(0, 0, 0, 0.75)) !important;
+    border-radius: var(--write-border-radius, 0px) !important;
+    max-width: var(--write-max-width, 900px) !important;
+    margin: 10 auto !important;
+    padding: var(--write-padding, 2cm) !important;
+    box-shadow: none !important;
+    position: relative;
+    z-index: 1;
+}
+
+@media print {
+
+    html,
+    body {
+        background: none !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    body::before {
+        position: fixed;
+        background: var(--body-background-color, #c0e6ff) !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    #write {
+        background: var(--write-background, #ffffff) !important;
+        border: var(--write-border, 1px solid rgba(0, 0, 0, 0.75)) !important;
+        margin: 0 auto !important;
+        box-shadow: none !important;
+        z-index: 1;
+    }
+
+    @page {
+        margin: 0 !important;
+    }
+}
